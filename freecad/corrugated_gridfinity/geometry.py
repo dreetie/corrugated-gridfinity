@@ -156,21 +156,28 @@ def lid_ridges(along_x, n, nx, ny):
     return both_walls([ridge], along_x, nx, ny)
 
 
-def make_lid(nx, ny, units, ribs=True):
+def lid_plate(nx, ny):
+    """The lid's plate with the recess underneath, without ribs or snap ridges."""
     corner = -21 + PLATE_INSET
     width, length = 42 * nx - 2 * PLATE_INSET, 42 * ny - 2 * PLATE_INSET
     outline = rounded_rect(corner, corner, width, length, LID_CORNER, -THICKNESS)
     plate = Part.Face(outline).extrude(V(0, 0, THICKNESS))
     recess = Part.makeBox(width - 2 * RIM, length - 2 * RIM, THICKNESS - SKIN + 1,
                           V(corner + RIM, corner + RIM, -THICKNESS - 1))
-    solid = plate.cut(recess)
+    return plate.cut(recess)
+
+
+def make_lid(nx, ny, units, ribs=True, rib_width=RIB_WIDTH):
+    corner = -21 + PLATE_INSET
+    width, length = 42 * nx - 2 * PLATE_INSET, 42 * ny - 2 * PLATE_INSET
+    solid = lid_plate(nx, ny)
 
     depth = 7 * units - FLOOR_RIDGE + RIB_ROOT
     tools = []
     for i in range(nx - 1 if ribs else 0):
-        tools.append(Part.makeBox(RIB_WIDTH, length, depth, V(21 + 42 * i - RIB_WIDTH / 2, corner, RIB_ROOT - depth)))
+        tools.append(Part.makeBox(rib_width, length, depth, V(21 + 42 * i - rib_width / 2, corner, RIB_ROOT - depth)))
     for j in range(ny - 1 if ribs else 0):
-        tools.append(Part.makeBox(width, RIB_WIDTH, depth, V(corner, 21 + 42 * j - RIB_WIDTH / 2, RIB_ROOT - depth)))
+        tools.append(Part.makeBox(width, rib_width, depth, V(corner, 21 + 42 * j - rib_width / 2, RIB_ROOT - depth)))
     tools += lid_ridges(True, nx, nx, ny) + lid_ridges(False, ny, nx, ny)
     return solid.fuse(tools).removeSplitter()
 

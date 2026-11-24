@@ -5,6 +5,7 @@ A FreeCAD workbench with parametric parts:
 - **Corrugated bin**: a double-lip corrugated Gridfinity bin.
 - **Reinforced lid**: an insert lid that snaps into the bin of the same size.
 - **Tool tray**: a pocket for tools that hangs under a lid, made from a sketch.
+- **Finger scoop** and **Ramp**: a rounded hollow or a slope next to a tool's pocket, to get the tool out.
 
 New here? Read the step-by-step [tutorial with screenshots](TUTORIAL.md).
 
@@ -41,9 +42,28 @@ tray's Data tab, `ProfileIs` says whether the shape is the hole (the default) or
 and `Depth`, `WallThickness` and `FloorThickness` set its size. A binder of a 3D solid uses
 that solid's outline seen from above.
 
-The lid's ribs are cut away inside a hole and run into the tray walls. The lid's `Ribs`
-property turns them off or on at any time. A tray is refused (shown in red) when it goes deeper
+Several trays can share a lid, each from its own sketch with its own `Depth`. They may touch
+or overlap: a later tray re-cuts the holes of the trays before it, so the deeper hole wins.
+
+`PrintFriendlyFloor` (on for new trays) is for printing the lid upside down: below `Depth` and
+a `LedgeWidth` ledge, the hole narrows like a roof at `OverhangAngle` from vertical, so it needs
+little or no support. The roof is cut off flat where it would reach the bin's floor ridge.
+
+The lid's ribs are cut away inside a hole and, with `RemoveRibsUnderTray`, stop at the tray's walls. The lid's `Ribs`
+property turns them off or on at any time, and `RibThickness` (0.8 mm, up to 5 mm) sets how thick they are. A tray is refused (shown in red) when it goes deeper
 than the bin's floor ridge or sticks out past the lid.
+
+## Finger scoops and ramps
+
+**Finger scoop** and **Ramp** work like **Tool tray** (a sketch, in the same Body) and share its
+settings. A scoop is a bowl from the top of the lid down to `Depth` (a 45° point at the bottom
+with `PrintFriendlyFloor`). A ramp's bottom slopes from the top of the lid down towards
+`RampDirection`, reaching `Depth` where it meets a tool tray's hole. Both default to the depth of
+the tool tray they overlap, and a new ramp points at that tray. `RampSlope` shows its angle.
+
+OCC's sweep (`makeEvolved`), used for sloped floors and non-round scoops, can crash FreeCAD on some
+shapes, so it runs in a separate `FreeCADCmd` process; round scoops are revolved instead. If that
+fails, the floor falls back to small flat steps.
 
 ## Positions
 

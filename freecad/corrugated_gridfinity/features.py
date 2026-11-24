@@ -7,6 +7,7 @@ GROUP = "Gridfinity size"
 RESULT = "Result (calculated)"
 FOLLOWED = ("xGridUnits", "yGridUnits", "HeightUnits", "GenerationLocation", "Placement")
 LOCATIONS = ["Centered at origin", "Positive from origin"]
+MAX_RIB = 5.0      # a sanity limit: ribs this thick still clear the bin, but add weight for little gain
 
 
 def offset(x, y, location):
@@ -130,10 +131,18 @@ class ReinforcedLid(SizedPart):
                 "RibDepth": (7 * h - geometry.FLOOR_RIDGE) if ribbed else geometry.THICKNESS}
 
     def shape(self, obj, x, y, h):
-        return geometry.make_lid(x, y, h, self.has_ribs(obj))
+        return geometry.make_lid(x, y, h, self.has_ribs(obj), self.rib_width(obj))
 
     def variant(self, obj):
-        return "" if self.has_ribs(obj) else " no ribs"
+        return f" ribs {self.rib_width(obj):g}" if self.has_ribs(obj) else " no ribs"
+
+    @staticmethod
+    def rib_width(obj):
+        width = getattr(obj, "RibThickness", None)
+        width = geometry.RIB_WIDTH if width is None else width.Value
+        if not 0 < width <= MAX_RIB:
+            raise ValueError(f"RibThickness must be more than 0 and at most {MAX_RIB:g} mm.")
+        return width
 
     @staticmethod
     def has_ribs(obj):
@@ -149,6 +158,11 @@ class ReinforcedLid(SizedPart):
             obj.addProperty("App::PropertyBool", "Ribs", GROUP,
                             "Ribs under the lid. Tool trays cut through them, so they can be turned on or off at any time.")
             obj.Ribs = True
+        if not hasattr(obj, "RibThickness"):
+            obj.addProperty("App::PropertyLength", "RibThickness", GROUP,
+                            f"Thickness of the ribs under the lid, at most {MAX_RIB:g} mm. "
+                            "0.8 mm is the original design; thicker makes the lid stiffer.")
+            obj.RibThickness = geometry.RIB_WIDTH
         self.lock_followed_properties(obj)
 
     def lock_followed_properties(self, obj):

@@ -35,10 +35,13 @@ class CreatePart:
 
 
 class AddTray:
+    """Makes a tray, finger scoop or ramp from each selected sketch or binder."""
+
+    def __init__(self, kind, icon, menu_text, tip):
+        self.kind, self.icon, self.menu_text, self.tip = kind, icon, menu_text, tip
+
     def GetResources(self):
-        return {"Pixmap": str(ICONS / "tray.svg"), "MenuText": "Tool tray",
-                "ToolTip": "Select a closed sketch or a SubShapeBinder and click this. It makes a tray for tools "
-                           "under the lid, with walls and a floor. Its size settings are in the tray's Data tab."}
+        return {"Pixmap": str(ICONS / self.icon), "MenuText": self.menu_text, "ToolTip": self.tip}
 
     def IsActive(self):
         return App.ActiveDocument is not None
@@ -51,10 +54,10 @@ class AddTray:
             return tell("Select a closed sketch or a SubShapeBinder first (hold Ctrl to also select a lid).")
         lid = tray.lid_for_tray(doc, selection, profiles)
         if lid is None:
-            return tell("Add a reinforced lid first. The tray hangs under a lid.")
-        doc.openTransaction("Tool tray")
+            return tell(f"Add a reinforced lid first. The {self.kind.noun} goes in a lid.")
+        doc.openTransaction(self.menu_text)
         body = tray.body_for_lid(doc, lid)
-        made = [tray.add_tray(doc, body, p) for p in profiles]
+        made = [tray.add_tray(doc, body, p, self.kind) for p in profiles]
         doc.recompute()
         doc.commitTransaction()
         Gui.Selection.clearSelection()
@@ -77,5 +80,16 @@ COMMANDS = {
         features.ReinforcedLid, "ReinforcedLid", "lid.svg", "Reinforced lid",
         "Adds a reinforced insert lid to the selected bin, or to the newest bin without a lid. "
         "The lid follows that bin's size and position."),
-    "CorrugatedGridfinity_Tray": AddTray(),
+    "CorrugatedGridfinity_Tray": AddTray(
+        tray.ToolTray, "tray.svg", "Tool tray",
+        "Select a closed sketch or a SubShapeBinder and click this. It makes a tray for tools "
+        "under the lid, with walls and a floor. Its size settings are in the tray's Data tab."),
+    "CorrugatedGridfinity_Scoop": AddTray(
+        tray.FingerScoop, "scoop.svg", "Finger scoop",
+        "Draw circles or slots overlapping the edge of a tool's hole, select the sketch and click this. "
+        "It makes rounded hollows to get a finger under the tool, as deep as that tool's hole."),
+    "CorrugatedGridfinity_Ramp": AddTray(
+        tray.Ramp, "ramp.svg", "Ramp",
+        "Draw a shape that overlaps one end of a tool's hole, select the sketch and click this. "
+        "Its bottom slopes from the top of the lid down into the hole, so you can slide the tool out."),
 }

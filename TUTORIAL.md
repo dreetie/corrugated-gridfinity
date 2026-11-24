@@ -43,6 +43,8 @@ Choose **Corrugated Gridfinity** in the workbench list at the top. New buttons a
 | Orange bin | **Corrugated bin** |
 | Blue bar with two legs | **Reinforced lid** |
 | Blue bar with a cup under it | **Tool tray**, see step 5 |
+| Blue bar with a bowl under it | **Finger scoop**, see step 6 |
+| Blue bar with a slope under it | **Ramp**, see step 6 |
 
 The same commands are also in the **Corrugated Gridfinity** menu.
 
@@ -61,7 +63,7 @@ The same commands are also in the **Corrugated Gridfinity** menu.
 | **x Grid Units** | Width in grid cells (one cell is 42 mm) |
 | **y Grid Units** | Length in grid cells |
 | **Height Units** | Height in 7 mm steps, 2 or more |
-| **Generation Location** | Where the bin is placed, see step 5 |
+| **Generation Location** | Where the bin is placed, see step 7 |
 
 The grey values under **Result (calculated)** show the real outer size in mm. You can't
 change them; they follow the settings above.
@@ -117,15 +119,40 @@ tools can lie in the lid.
 | **Depth** | How deep the hole is, measured from the top of the lid |
 | **Wall Thickness** | Thickness of the walls |
 | **Floor Thickness** | Thickness of the floor |
+| **Remove Ribs Under Tray** | On: the lid's ribs stop at the tray's walls. Off: they carry on under the tray's floor. |
+| **Print Friendly Floor** | On: the bottom of the hole slopes down like a roof, so the lid prints upside down with little or no support. See below. |
+| **Ledge Width** | With a print-friendly floor: the flat edge the tool rests on, at **Depth** (1 mm by default) |
+| **Overhang Angle** | With a print-friendly floor: how steep the slope is, measured from straight up. 45° suits most printers. |
 | **Max Depth** (grey) | The deepest the hole can be, so the tray stays above the floor of the bin |
 
 Edit the sketch any time and the tray changes with it.
 
+**Several tools, each at its own depth.** Draw one sketch per tool (or per group of tools that
+share a depth) and make a tray from each, in the same lid. Each tray has its own **Depth**.
+Trays may touch or overlap: a tray never fills in another tray's hole, and where two holes
+overlap the deeper one wins. A shallow wide tray with a deeper small one inside it gives a
+stepped pocket, for example a finger grip next to the spot for a screwdriver tip.
+
+**Printing upside down.** Lids print best flat with the top on the print bed. A flat floor
+under a hole then has to be printed in mid-air and needs support. With **Print Friendly
+Floor** on (the default for new trays), the hole goes straight down to **Depth**, leaves a
+small ledge for the tool to rest on, and then narrows like a roof, so every layer rests on the
+one below it. A wide hole needs a tall roof (about half its width); if the bin isn't deep
+enough, the roof is cut off flat just above the bin's floor, which leaves a much smaller bridge
+than a flat floor would. Holes that are narrower than two ledges keep a flat floor.
+
 ![Underneath: the trays hang down, the ribs run into them](docs/tray_underside.png)
 
-**Ribs.** The lid's ribs are cut away inside the holes and join up with the tray walls. To
+**Editing further.** The "with trays" lid is a normal PartDesign Body, so you can add your own
+features after the trays, for example a **Chamfer** on the top edges of a hole. The top of the
+lid stays one smooth surface around the holes, so the chamfer goes all the way round.
+
+**Ribs.** The lid's ribs are cut away inside the holes and stop at the tray walls. To
 leave them out, click the lid (not the Body) and set **Ribs** to false. You can turn them
 back on any time and they come back, still around your trays.
+
+**Rib thickness.** Click the lid (not the Body) and set **Rib Thickness** (0.8 mm by default,
+at most 5 mm). Thicker ribs make the lid stiffer.
 
 **If a tray turns red** (an error), the Report view (**View → Panels → Report view**) says
 why. Usually the tray is too deep for the bin's height, or it sticks out past the edge of
@@ -139,7 +166,55 @@ shifts, but your sketch doesn't.
 
 ---
 
-## 6. Choose where the bin is placed
+## 6. Finger scoops and ramps
+
+Two more buttons make it easier to get a tool out of its tray. Both work like the **Tool tray**
+button: draw the shape in a sketch, select the sketch, click the button. They go in the same
+"with trays" lid.
+
+**Finger scoop** (blue bar with a bowl under it): a rounded hollow next to a tool, so you can
+get a finger beside or under it.
+
+1. Draw a circle that **overlaps the edge** of a tool's hole: half in the hole, half outside
+   it. One sketch can hold several scoops.
+   - Or draw a **slot** (Sketcher: **Create slot**, a stretched circle like a pill) for a
+     longer finger groove, for example along the side of a long tool, or room for a thumb
+     and a finger. Any other closed shape works too.
+2. Select the sketch and click **Finger scoop**.
+
+The scoop is as deep as the tool's hole. Set **Depth** to make it shallower: it then becomes a
+notch in the hole's edge, and the tool's hole keeps its own depth. With **Print Friendly
+Floor** on, the bowl ends in a 45° point instead of a round bottom, so it prints upside down
+without support.
+
+**Ramp** (blue bar with a slope): a slope from the top of the lid down to the floor of a
+tool's hole. Push the tool towards the ramp: its end slides up the slope and the other end
+lifts out of the hole, so you can pick it up.
+
+1. Draw a shape (usually a rectangle as wide as the tool) at one end of a tool's hole,
+   **overlapping** it a little.
+2. Select the sketch and click **Ramp**.
+
+The ramp goes down towards the tool by itself and reaches the floor of the tool's hole
+exactly where it meets it, so the tool doesn't catch on a step. To point it another way, set
+**Ramp Direction** (0 = right, 90 = back, 180 = left, 270 = front). **Ramp Slope** (grey)
+shows how steep it is. A longer ramp is gentler, but printed upside down, a ramp flatter than
+about 45° needs support under it.
+
+| Push the tool towards the ramp... | ...its end slides up and the other end lifts out |
+|:---:|:---:|
+| ![The tool in its hole, pushed towards the ramp](docs/ramp_before.png) | ![The tool slid up the ramp](docs/ramp_after.png) |
+
+![A lid with a finger scoop beside one tool and a ramp at the end of another](docs/scoop_ramp_overview.png)
+
+**Scoop or ramp?** A ramp only helps if the tool can slide in a straight line towards it
+without getting stuck on its own hole: straight or simply tapered tools such as bits, pens,
+rulers, feeler gauges or a screwdriver lying flat. For irregular tools, use finger scoops,
+for example one on each side so you can pinch the tool.
+
+---
+
+## 7. Choose where the bin is placed
 
 **Generation Location** has two choices. The red line is the X axis, the green line the Y axis.
 
@@ -152,11 +227,15 @@ A lid on a bin always uses the same choice as its bin.
 
 ---
 
-## 7. Print it
+## 8. Print it
 
 1. Click the bin (or the lid) in the tree.
 2. **File → Export…** and choose **STL** or **3MF**.
 3. Open the file in your slicer.
+
+**Tip for lids:** print them upside down, with the top of the lid on the print bed. With
+**Print Friendly Floor** on, trays and finger scoops then need little or no support. Ramps
+flatter than about 45° do need support.
 
 ---
 
@@ -167,5 +246,11 @@ A lid on a bin always uses the same choice as its bin.
 - **Lids are checked against height 3 only.** The original lid design only came in height 3.
   Other heights are calculated, so it's worth printing a test lid first.
 - **A 1 x 1 lid has no ribs.** It has no cell borders to put them on.
+- **Lids from version 0.4** keep their shape when you open them: the new tray settings
+  (**Print Friendly Floor**, **Remove Ribs Under Tray**) start switched off for them. Switch
+  them on per tray.
+- **Sloped floors and scoops use a helper.** The shapes are made in a hidden copy of FreeCAD
+  (FreeCADCmd, which comes with FreeCAD). If it can't be found, or a shape fails there, the
+  floor is made of small flat steps instead of a smooth slope.
 - **Files made with version 0.2 or older:** their parts may shift once when you open them,
   because they used a different way of placing the bin.
