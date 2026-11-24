@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# FreeCAD backups
+*.FCBak
+
+# Built release zips
+dist/
+
+# Editors and OS
+.vscode/
+.idea/
+*~
+.DS_Store
+Thumbs.db
