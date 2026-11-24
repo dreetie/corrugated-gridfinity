@@ -36,7 +36,7 @@ You can also install it with FreeCAD's Addon Manager; the [README](README.md#ins
 
 Choose **Corrugated Gridfinity** in the workbench list at the top. New buttons appear:
 
-![The workbench list and its two buttons](docs/toolbar.png)
+![The workbench list and its buttons](docs/toolbar.png)
 
 | Button | What it adds |
 |--------|--------------|

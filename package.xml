@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>Corrugated Gridfinity</name>
-  <description>Parametric corrugated double-lip Gridfinity bins, reinforced lids and tool trays.</description>
-  <version>0.4.0</version>
-  <date>2026-11-20</date>
+  <description>Parametric corrugated double-lip Gridfinity bins, reinforced lids, and tool trays with finger scoops and ramps that print upside down.</description>
+  <version>1.0.0</version>
+  <date>2026-11-24</date>
   <maintainer email="22996477+dreetie@users.noreply.github.com">dreetie</maintainer>
   <license file="LICENSE">GPL-3.0-or-later</license>
   <url type="repository" branch="main">https://github.com/dreetie/corrugated-gridfinity</url>
