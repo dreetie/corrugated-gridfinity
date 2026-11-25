@@ -135,7 +135,7 @@ stepped pocket, for example a finger grip next to the spot for a screwdriver tip
 
 **Printing upside down.** Lids print best flat with the top on the print bed. A flat floor
 under a hole then has to be printed in mid-air and needs support. With **Print Friendly
-Floor** on (the default for new trays), the hole goes straight down to **Depth**, leaves a
+Floor** switched on (it starts off), the hole goes straight down to **Depth**, leaves a
 small ledge for the tool to rest on, and then narrows like a roof, so every layer rests on the
 one below it. A wide hole needs a tall roof (about half its width); if the bin isn't deep
 enough, the roof is cut off flat just above the bin's floor, which leaves a much smaller bridge
@@ -246,9 +246,9 @@ flatter than about 45° do need support.
 - **Lids are checked against height 3 only.** The original lid design only came in height 3.
   Other heights are calculated, so it's worth printing a test lid first.
 - **A 1 x 1 lid has no ribs.** It has no cell borders to put them on.
-- **Lids from version 0.4** keep their shape when you open them: the new tray settings
-  (**Print Friendly Floor**, **Remove Ribs Under Tray**) start switched off for them. Switch
-  them on per tray.
+- **Lids from version 0.4** keep their shape when you open them: the new tray setting
+  **Remove Ribs Under Tray** starts switched off for them. Switch
+  it on per tray.
 - **Sloped floors and scoops use a helper.** The shapes are made in a hidden copy of FreeCAD
   (FreeCADCmd, which comes with FreeCAD). If it can't be found, or a shape fails there, the
   floor is made of small flat steps instead of a smooth slope.

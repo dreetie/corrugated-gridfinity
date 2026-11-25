@@ -361,7 +361,7 @@ class ToolTray:
             obj.addProperty("App::PropertyBool", "PrintFriendlyFloor", GROUP,
                             "Gives the hole a roof-shaped bottom below the tool, so the lid prints upside down "
                             "with little or no support. The tool still rests at Depth.")
-            obj.PrintFriendlyFloor = new
+            obj.PrintFriendlyFloor = False
         if not hasattr(obj, "LedgeWidth"):
             obj.addProperty("App::PropertyLength", "LedgeWidth", GROUP,
                             "With a print-friendly floor: width of the flat edge the tool rests on at Depth, "

@@ -45,7 +45,7 @@ that solid's outline seen from above.
 Several trays can share a lid, each from its own sketch with its own `Depth`. They may touch
 or overlap: a later tray re-cuts the holes of the trays before it, so the deeper hole wins.
 
-`PrintFriendlyFloor` (on for new trays) is for printing the lid upside down: below `Depth` and
+`PrintFriendlyFloor` (off by default) is for printing the lid upside down: below `Depth` and
 a `LedgeWidth` ledge, the hole narrows like a roof at `OverhangAngle` from vertical, so it needs
 little or no support. The roof is cut off flat where it would reach the bin's floor ridge.
 
