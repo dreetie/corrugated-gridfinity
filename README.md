@@ -7,6 +7,9 @@ A FreeCAD workbench with parametric parts:
 - **Tool tray**: a pocket for tools that hangs under a lid, made from a sketch.
 - **Finger scoop** and **Ramp**: a rounded hollow or a slope next to a tool's pocket, to get the tool out.
 
+The bin and lid are based on [Double Lip Corrugated Gridfinity Light Bins](https://thangs.com/designer/ImprovedByDesign/3d-model/Double%20Lip%20Corrugated%20Gridfinity%20Light%20Bins-1113946) and
+[Blank Insert Lids](https://thangs.com/designer/ImprovedByDesign/3d-model/Blank%20Insert%20Lids-1118341) by **ImprovedByDesign**. See [Credits](#credits).
+
 New here? Read the step-by-step [tutorial with screenshots](TUTORIAL.md).
 
 ## Install
@@ -92,6 +95,17 @@ the Body. They don't have the lid-follows-bin link or tool trays.
 Dimensions were measured from the STEP files of the bin and the lid. The lid's STEP files
 only cover height 3; other lid heights use a rib depth of `HeightUnits` x 7 mm - 5.55 mm.
 A 1x1 lid has no ribs and no STEP file to compare with.
+
+## Credits
+
+- **Design**: by [ImprovedByDesign](https://thangs.com/designer/ImprovedByDesign) on Thangs.
+  - The corrugated double-lip bin is based on
+    [Double Lip Corrugated Gridfinity Light Bins](https://thangs.com/designer/ImprovedByDesign/3d-model/Double%20Lip%20Corrugated%20Gridfinity%20Light%20Bins-1113946).
+  - The reinforced lid is based on [Blank Insert Lids](https://thangs.com/designer/ImprovedByDesign/3d-model/Blank%20Insert%20Lids-1118341).
+
+  This workbench rebuilds those designs as parametric FreeCAD parts, from measurements of the
+  original STEP files. Please support the original designer.
+- **Gridfinity**: the Gridfinity system was created by Zack Freedman.
 
 ## License
 
