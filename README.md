@@ -19,7 +19,7 @@ New here? Read the step-by-step [tutorial with screenshots](TUTORIAL.md).
 **Custom repositories**, then install **Corrugated Gridfinity** from **Tools → Addon manager**
 and restart FreeCAD.
 
-**By hand:** download this repository as a zip, unzip it, rename the folder to
+**By hand:** download this repository as a zip, or from the releases page, unzip it, rename the folder to
 `CorrugatedGridfinity`, put it in FreeCAD's `Mod` folder and restart FreeCAD. The
 [tutorial](TUTORIAL.md#1-install) lists where the `Mod` folder is.
 
